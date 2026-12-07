@@ -28,7 +28,7 @@ These recur in generated and templated UI. They are defaults, not crimes: use on
 
 
 ## 1b. Craft pass before delivering (what top-tier product shots do) [F]
-For visual references, use Dribbble or editorial work to study composition, type and rhythm. Use Mobbin and shipped products to study task order and states. Inspect a working flow where possible when behavior matters. A shot can illustrate a visual choice. Verify keyboard, errors, real content and responsive behavior in your implementation. Write down the relevant choice and adapt it to the project's content, brand and users.
+For visual references, use Dribbble or editorial work to study composition, type and rhythm. Use Mobbin and shipped products (for example Stripe, Linear, Revolut, Duolingo, Airbnb) to study task order and states; restate patterns, never copy. Inspect a working flow where possible when behavior matters. A shot can illustrate a visual choice. Verify keyboard, errors, real content and responsive behavior in your implementation. Write down the relevant choice and adapt it to the project's content, brand and users.
 
 Apply these patterns where they fit the screen's job:
 - A point of view: pick one base style from `styles/README.md` by product and audience and say which; a language app can lean `playful` (rounded, warm, one bright brand colour, a mascot or illustration moment) while money screens stay calm.
