@@ -71,6 +71,8 @@ Say what you chose and why in one line (audience, offer, platform, data); a choi
 
 Open with the product, intended reader and next action. Put proof or a working example where it supports a decision. Add mechanism, offer details, terms, evidence and FAQ when the reader needs them and the brief supports them. Check the full page and remove a section if it only rephrases a benefit the reader has already seen. Repeat the same action label where a reader may be ready to act, and preserve material conditions alongside the action. [M]
 
+For a sales page, a default order that rarely fails: promise (specific) → proof it is real → mechanism → what is inside → verifiable social proof → offer and price → guarantee and what happens after paying → FAQ with real objections → button. Drop a step the reader does not need; do not drop proof, terms or the guarantee to save space. A value proposition: headline, 1-2 line subhead (for whom, how), three fact-backed bullets, a real product image or working demo in use. [M]
+
 AIDA, PAS and relatives are scaffolding; none is proven better [F]. Order by awareness: `references/playbooks.md` 3.
 
 ## 4. Which reference to open
@@ -91,7 +93,7 @@ Neighbours: `offers`, `growth-analytics` (sample size, test reading), `seo-geo`,
 
 ## 5. Workflow
 1. Project first (0), diagnosis (1) and voice-of-customer phrases; pick the tone (`references/tones/README.md`).
-2. Draft the headline, subhead and CTA. Check whether the text names the product, the intended reader and what the CTA does. Give each section a distinct question to answer.
+2. Draft the headline, subhead and CTA first; together they must work alone. Check whether the text names the product, the intended reader and what the CTA does. Give each section a distinct question to answer.
 3. Final pass: truth of every claim, cut, AI tells, read aloud, legal check (`references/playbooks.md` 7).
 4. Deliver the requested copy. Include variants when the user requests alternatives or is planning a copy test. For a failing page, run `references/diagnosis-playbook.md` before rewriting.
 
