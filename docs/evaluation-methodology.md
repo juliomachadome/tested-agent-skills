@@ -1,6 +1,6 @@
 # Evaluation methodology
 
-The [evaluation matrix by skill](skill-evaluation-matrix.md) proposes public test cases and quality criteria for all 35 catalog entries.
+The [evaluation matrix by skill](skill-evaluation-matrix.md) proposes public test cases and quality criteria for the 35 catalog entries that existed when it was written; `perf-audit` (added later) is a command and is checked by real use.
 
 ## What the historical results measure
 
@@ -12,7 +12,7 @@ For the main holdout protocol, each skill started with two tasks and one paired 
 
 The main holdout counted a skill as a win when its pairs contained more wins than losses. Equal counts were a tie. The public totals include 25 main holdout outcomes, 7 reused outcomes from an earlier holdout, and 1 outcome from a separate pilot. Those earlier runs had different procedures, so the README and catalog call the combined counts historical wins and ties.
 
-The shorter `web-motion` check is counted separately as a limited comparison. The `redigir` command is outside this comparison protocol.
+The shorter `web-motion` check is counted separately as a limited comparison. The `redigir` and `perf-audit` commands are outside this comparison protocol.
 
 Separate trigger checks ask whether a skill is selected when it should be and stays inactive when it should not. The aggregate report calls a trigger record **strong** only when it has at least four correct triggers, zero false triggers and three runs. Other recorded trigger tests are **limited**; an entry without a trigger record is **pending**.
 

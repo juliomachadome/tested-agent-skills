@@ -1,10 +1,10 @@
 # Catalog of Agent Skills
 
-English-first discovery catalog for this repository: **35 skills** and **26 Claude Code agent definitions**. Skills are portable Markdown; agent files are Claude Code-specific. For portable role prompts, see [`agent-profiles/`](agent-profiles/).
+English-first discovery catalog for this repository: **36 skills** and **26 Claude Code agent definitions**. Skills are portable Markdown; agent files are Claude Code-specific. For portable role prompts, see [`agent-profiles/`](agent-profiles/).
 
 ## Evidence boundary
 
-Historical Claude-based records show **31 wins**, **2 ties**, **1 limited comparison**, **0 pending** and **1 outside the protocol**. See [evaluation evidence](docs/evaluation-summary.md), [classification rules](docs/evaluation-methodology.md#comparison-classification) and [compatibility](docs/compatibility.md).
+Historical Claude-based records show **31 wins**, **2 ties**, **1 limited comparison**, **0 pending** and **2 outside the protocol**. See [evaluation evidence](docs/evaluation-summary.md), [classification rules](docs/evaluation-methodology.md#comparison-classification) and [compatibility](docs/compatibility.md).
 
 ## Skills
 
@@ -127,6 +127,12 @@ Historical comparison: **win**. Trigger record: 4 of 5 positive cases activated,
 Use to plan, diagnose, read and scale paid media on Meta, TikTok and Google/YouTube: break-even CPA and budget, account structure, test, kill and scale rules, and a symptom-to-cause diagnosis tree for CPA up, CTR down, CPM spike, fatigue, learning limited, delivery stopped, pixel vs backend gaps, CAPI dedup and Event Match Quality, attribution windows, UTMs, consent and Performance Max/Advantage+ effects; also reads pasted ads-manager CSVs and reconciles them with backend revenue (MER, incrementality). Triggers: "why did CPA go up", "should I kill this ad", "how do I scale", "learning limited", pasted ads numbers. Plans and reads; never operates an account. Not for what to charge or the offer itself (offers), ad concepts and scripts (ad-creatives), page copy (copywriting) or organic search (seo-geo).
 
 Historical comparison: **win**. Trigger record: 5 of 5 positive cases activated, 0 false activations out of 5 negative cases · 3 runs.
+
+### [perf-audit](skills/perf-audit/SKILL.md)
+
+Claude Code workflow. Slash command that audits a project's performance against a 35-item checklist with evidence only, then applies the fixes the user picks.
+
+Historical comparison: **not applicable**. No trigger record.
 
 ### [process-improvement](skills/process-improvement/SKILL.md)
 

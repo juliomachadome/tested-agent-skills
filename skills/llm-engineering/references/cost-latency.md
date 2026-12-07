@@ -47,7 +47,7 @@ gross_margin    = (price_per_user_m − ai_cost_per_user_m − infra − payment
 
 ## 5. Latency
 
-- **Stream** tokens to the UI; show partial structured results progressively (e.g. day 1 of a plan first).
+- **Stream** tokens to the UI; show partial structured results progressively (e.g. day 1 of a plan first). Proxies, compression and platform limits can silently buffer the stream: transport checklist in `skills/web-performance/references/playbooks.md` section 11.
 - **Parallelize** independent calls (`Promise.all` / `Task.WhenAll` with limits).
 - **Shorter outputs** = faster (output is sequential).
 - Smaller model / lower thinking budget for interactive paths; heavy work async with notifications.

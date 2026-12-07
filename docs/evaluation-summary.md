@@ -10,21 +10,22 @@ This page aggregates the repository's historical **Claude-based** evaluation rec
 
 | Measure | Result | Meaning |
 | --- | ---: | --- |
-| Skills tracked | 35 | Skills included in the historical aggregate. |
+| Skills tracked | 36 | Skills included in the historical aggregate. |
 | Skill beat no-skill baseline | 31 | Historical blind comparison recorded a win. |
 | Tie with no-skill baseline | 2 | Historical blind comparison recorded a tie; it is not evidence of improvement. |
 | Limited comparison | 1 | A quick with/without check is recorded separately from the main set of outcomes. |
 | Comparison pending | 0 | A skill has no completed historical with/without outcome. |
-| Comparison not applicable | 1 | A command/entry has no standalone knowledge comparison. |
+| Comparison not applicable | 2 | A command/entry has no standalone knowledge comparison. |
 | Trigger checks recorded | 34 | At least one trigger check exists. |
 | Strong trigger coverage | 33 | At least 4 correct triggers, no false trigger, three runs. |
 | Limited trigger coverage | 1 | A trigger check exists but does not meet the strong-coverage rule. |
-| Trigger check pending | 1 | No trigger record exists. |
+| Trigger check pending | 2 | No trigger record exists. |
 
 ### Open or non-applicable entries
 
 - **`web-motion`: limited comparison.** Its quick historical test reports three task wins with one execution per task. Its trigger record is also limited (3/5 expected triggers, one run per phrase).
 - **`redigir`: comparison not applicable.** It is a guided command for collecting a copywriting brief, rather than a standalone knowledge skill, so the normal "with skill versus without skill" comparison is not meaningful.
+- **`perf-audit`: comparison not applicable.** It is a guided command that runs a performance audit procedure and loads `web-performance` for the knowledge. It has no real-use record yet.
 
 ## How to read this
 

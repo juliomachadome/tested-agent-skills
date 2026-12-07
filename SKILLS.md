@@ -122,6 +122,12 @@ Path: `skills/paid-traffic/SKILL.md`
 
 Use to plan, diagnose, read and scale paid media on Meta, TikTok and Google/YouTube: break-even CPA and budget, account structure, test, kill and scale rules, and a symptom-to-cause diagnosis tree for CPA up, CTR down, CPM spike, fatigue, learning limited, delivery stopped, pixel vs backend gaps, CAPI dedup and Event Match Quality, attribution windows, UTMs, consent and Performance Max/Advantage+ effects; also reads pasted ads-manager CSVs and reconciles them with backend revenue (MER, incrementality). Triggers: \"why did CPA go up\", \"should I kill this ad\", \"how do I scale\", \"learning limited\", pasted ads numbers. Plans and reads; never operates an account. Not for what to charge or the offer itself (offers), ad concepts and scripts (ad-creatives), page copy (copywriting) or organic search (seo-geo).
 
+## perf-audit
+
+Path: `skills/perf-audit/SKILL.md`
+
+Performance audit command. Audits the current project against a 35-item checklist (frontend, network, API, database, measurement, mobile) and marks an item done only with evidence in the code, then applies the fixes the user picks, one commit each, measured before and after. Uses the web-performance skill for the knowledge.
+
 ## process-improvement
 
 Path: `skills/process-improvement/SKILL.md`

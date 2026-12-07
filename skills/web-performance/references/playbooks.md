@@ -1,6 +1,6 @@
 # Playbooks
 
-Practical routines. Diagnosis comes first (`diagnosis-playbook.md`); this file is what you do once you know what to change. Deep facts live in the topic references named in each section. Sources: `BIBLIOGRAPHY.md`. Framework APIs change: check the installed version's docs.
+Practical routines. Diagnosis comes first (`diagnosis-playbook.md`); this file is what you do once you know what to change. Deep facts live in the topic references named in each section. Sources: `BIBLIOGRAPHY.md`. Framework APIs change: check the installed version's docs. For a whole-app pass in order (what first, what last, what not to do), start at `app-speed-pass.md`.
 
 ## 1. Measurement routine
 
@@ -90,3 +90,26 @@ Guard: <budget or test that fails if it regresses>
 Cost: <bytes, requests, CPU, spend effect>
 Not measured: <what is expected only>
 ```
+
+## 10. Search and autocomplete
+
+A search box that fires one request per keystroke wastes server work and can show the wrong results: an older, slower response arrives after a newer one and overwrites it.
+
+1. **Debounce** input by about 200-300 ms before requesting **[W]**; start only after a minimum length (often 2-3 characters) unless the list is small enough to filter on the client.
+2. **Cancel stale requests:** abort the previous `fetch` with an `AbortController` when a new query starts, or ignore any response whose query no longer matches the input **[C]**. A server-state library keyed by the query ignores stale responses for you; it cancels the request only if your fetch function passes on the abort signal it receives.
+3. **Cache results per query** for the session (and the empty query); going back from "lapt" to "lap" should not hit the network again.
+4. **Server side:** a `LIMIT` (10-20 suggestions), an index that fits the match type (prefix with a B-tree using `text_pattern_ops` (or a C-collation column), on `lower(col)` when matching ignores case, because a plain B-tree under a non-C collation does not serve `LIKE 'abc%'` (confirm with EXPLAIN); contains or fuzzy with trigram or full-text indexes), and a timeout. Measure p95 of the search endpoint, not only the UI.
+5. **Feedback:** keep the previous results visible while loading (no blank flash), mark them stale lightly, and announce result counts to screen readers (`ux-design`).
+6. **Guard:** a test that types a query quickly and asserts one request after the pause and that the final results match the final input.
+
+## 11. Streaming responses (AI and other long answers) end to end
+
+Streaming only helps if every hop passes bytes through as they arrive. One buffering layer turns a stream back into one late response.
+
+1. **Measure two numbers:** time to first visible token (TTFT, as the user sees it) and total time, at p50 and p95. Model-side latency levers: `llm-engineering`.
+2. **Transport:** Server-Sent Events (`text/event-stream`) or a streamed `fetch` body read with a reader. Native `EventSource` only does GET without custom headers, so a chat prompt sent by POST needs a streamed `fetch` **[C]** (entry 48: the constructor takes only a URL and a credentials flag). WebSocket only if the client also sends during the stream **[W]**. Send `Cache-Control: no-cache, no-transform` so intermediaries do not recompress or rewrite the stream.
+3. **Find the buffer:** reverse proxies may hold the response (nginx: `proxy_buffering off` in that location; the `X-Accel-Buffering: no` response header also works unless `proxy_ignore_headers` drops it) **[C]** (entry 46); response compression middleware (including the app server's built-in compression) may wait for a full chunk, so exclude the stream route or flush; nginx also closes an upstream that stays silent longer than `proxy_read_timeout` (default 60 s) **[C]** (entry 46); CDNs and platform functions have their own buffering and maximum duration (check the current docs for the platform in use, not a blog number). Test through the real production path, not localhost.
+4. **Idle limits:** long silent periods (tool calls, retrieval) can be cut by proxies or load balancers; send an SSE comment line (starts with `:`) as a keep-alive, which the event-stream format defines for this **[C]** (entry 47); the interval (often 15-30 s) is practice **[W]**. Meanwhile show a stage label ("Searching sources").
+5. **Cancel:** when the user stops or leaves, abort on the client; on the server, listen to the request's abort signal (in a fetch-style route handler, `request.signal`) and pass it to the model call; otherwise you pay for tokens nobody reads.
+6. **Render cost:** append tokens in batches (per animation frame), not one state update per token, or long answers hurt INP; parse markdown incrementally or after the block ends.
+7. **Guard:** an end-to-end test against the deployed environment that asserts the first chunk arrives well before the last.

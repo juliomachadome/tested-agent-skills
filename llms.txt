@@ -1,6 +1,6 @@
 # Tested Agent Skills
 
-> Tested Agent Skills started in Claude Code. It includes 35 Agent Skills entries, 26 native Claude Code subagents, and matching portable role briefs. Codex can install the Markdown skills. Two entries use Claude Code command or delegation conventions.
+> Tested Agent Skills started in Claude Code. It includes 36 Agent Skills entries, 26 native Claude Code subagents, and matching portable role briefs. Codex can install the Markdown skills. Three entries use Claude Code command or delegation conventions.
 
 Skills are Markdown folders in the Agent Skills format. The guides below show how to install the specific skills you need. Historical quality comparisons used Claude models. The Codex smoke test checks session execution.
 

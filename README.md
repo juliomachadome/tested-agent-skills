@@ -2,7 +2,7 @@
 
 Use a skill when you know what you want to achieve but are working outside your usual area. Describe the goal, what you know, and the constraints that matter to you. The skill gives the model domain-specific decisions and checks to consider, such as how to keep an interactive 3D page usable on a basic phone.
 
-Tested Agent Skills started in Claude Code. It includes 35 Agent Skills entries, 26 native Claude Code subagents, and matching portable role briefs. Codex can install the Markdown skills. Check the compatibility notes for entries written around Claude Code workflows.
+Tested Agent Skills started in Claude Code. It includes 36 Agent Skills entries, 26 native Claude Code subagents, and matching portable role briefs. Codex can install the Markdown skills. Check the compatibility notes for entries written around Claude Code workflows.
 
 [Browse the skill catalog](CATALOG.md) · [Claude Code guide](docs/claude-code.md) · [Codex guide](docs/codex.md) · [Evaluation results](docs/evaluation-summary.md)
 
@@ -39,7 +39,7 @@ Open a new session after installation. The [Claude Code guide](docs/claude-code.
 
 [![Aggregate historical Claude-based evaluation results](docs/assets/evaluation-summary.svg)](docs/evaluation-summary.md)
 
-Historical comparisons on Claude models recorded **31 wins**, **2 ties**, **1 limited comparison**, and **1 command outside the comparison protocol**. See the [classification rules](docs/evaluation-methodology.md#comparison-classification) and [sample limits](docs/evaluation-summary.md). The Codex smoke test checks session execution. Skill loading and answer quality require separate checks.
+Historical comparisons on Claude models recorded **31 wins**, **2 ties**, **1 limited comparison**, and **2 commands outside the comparison protocol**. See the [classification rules](docs/evaluation-methodology.md#comparison-classification) and [sample limits](docs/evaluation-summary.md). The Codex smoke test checks session execution. Skill loading and answer quality require separate checks.
 
 In a small [Codex browser pilot](https://github.com/juliomachadome/tested-agent-skills/issues/7#issuecomment-7064910093), the existing `web-motion` skill passed **10 of 12 checks**, versus **8 of 12** without it, on two short 3D briefs. It helped defer loading in a simple viewer and restore the poster after WebGL context loss in a custom scene with an interactive section plane. An [earlier run with detailed briefs](https://github.com/juliomachadome/tested-agent-skills/issues/7#issuecomment-7058313151) tied, as did a [separate short prompt for a simple viewer](https://github.com/juliomachadome/tested-agent-skills/issues/7#issuecomment-7065118004). Each pilot used one Codex model, one generation per condition and skill text supplied in the prompt.
 
@@ -61,7 +61,7 @@ The skills are plain Markdown in the open [Agent Skills](https://agentskills.io)
 
 The files in `agents/` use the Claude Code subagent format. For Codex or another tool, use a [portable role brief](agent-profiles/README.md). The [llms.txt index](llms.txt) links AI readers to the catalog, installation guides, and evaluation notes.
 
-Two catalog entries use Claude Code conventions: [`redigir`](skills/redigir/SKILL.md) collects a copywriting brief as a slash command, and [`agent-orchestration`](skills/agent-orchestration/SKILL.md) describes Claude Code delegation. Other tools may need adaptations for these workflows.
+Three catalog entries use Claude Code conventions: [`redigir`](skills/redigir/SKILL.md) collects a copywriting brief as a slash command, [`perf-audit`](skills/perf-audit/SKILL.md) runs an evidence-only performance audit and the fixes you pick as a slash command, and [`agent-orchestration`](skills/agent-orchestration/SKILL.md) describes Claude Code delegation. Other tools may need adaptations for these workflows.
 
 ## What is inside
 
@@ -72,7 +72,7 @@ Two catalog entries use Claude Code conventions: [`redigir`](skills/redigir/SKIL
 | Engineering | `engineering-playbook`, `code-craft`, `code-review-criteria`, `software-architecture`, `software-security`, `qa-verification`, `web-performance`, `cloud-deploy-ops`, `mobile-app-engineering`, `llm-engineering`, `agent-orchestration` |
 | Design | `ui-design`, `ux-design`, `web-motion` |
 | Data | `data-analysis`, `data-engineering`, `data-visualization-dashboards` |
-| Command | `redigir` (a guided copywriting brief; typed as `/redigir` in Claude Code) |
+| Command | `redigir` (a guided copywriting brief; typed as `/redigir` in Claude Code), `perf-audit` (a 35-item performance audit that marks an item done only with evidence in the code, then fixes what you pick; typed as `/perf-audit`) |
 
 Each skill is a folder:
 
@@ -100,7 +100,7 @@ Run these commands from the clone created in [Quick start](#quick-start). The in
 scripts/install.sh            # add --dry-run to preview
 ```
 
-This links all 35 skills into `~/.claude/skills/` and 8 of the 26 agents into `~/.claude/agents/`: `code-reviewer`, `qa-verifier`, `real-user-tester`, `ui-ux-designer`, `web-performance-engineer`, `security-reviewer`, `fullstack-engineer` and `nextjs-architect`. Anything already there with the same name is moved to a dated backup folder first, never deleted.
+This links all 36 skills into `~/.claude/skills/` and 8 of the 26 agents into `~/.claude/agents/`: `code-reviewer`, `qa-verifier`, `real-user-tester`, `ui-ux-designer`, `web-performance-engineer`, `security-reviewer`, `fullstack-engineer` and `nextjs-architect`. Anything already there with the same name is moved to a dated backup folder first, never deleted.
 
 See [Using the skills and agents with Claude Code](docs/claude-code.md) for focused installs, native agents, context controls, updates and safety boundaries.
 

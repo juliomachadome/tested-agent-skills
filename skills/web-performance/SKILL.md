@@ -13,7 +13,7 @@ Performance work fails in one of two ways: people optimize something that was ne
 
 ## Project first
 
-Before advice, read the current project's CLAUDE.md or AGENTS.md, ADRs, performance budgets, CI config (Lighthouse CI, bundle test), framework and version in `package.json`, and where RUM data lives. Project rules and budgets win over this skill. If the project already measures something, use that instead of building a second tool.
+Before advice, read the project's CLAUDE.md or AGENTS.md, ADRs, budgets, CI config (Lighthouse CI, bundle test), framework version in `package.json`, and where RUM data lives. Project rules and budgets win over this skill. If the project already measures something, use that instead of building a second tool.
 
 ## Evidence tags
 
@@ -35,7 +35,8 @@ Tag claims: **[C]** consensus (vendor docs, textbook; see `references/BIBLIOGRAP
 | Situation | Open |
 |---|---|
 | "Slow" with no cause yet; field vs lab trust; symptom trees; worked numbers (p75, bytes to ms, cache hit) | `references/diagnosis-playbook.md` |
-| Routines: measurement, budget and CI gate, image pipeline, fonts, code splitting and streaming, caching, third parties, query pass, report template | `references/playbooks.md` |
+| Whole app slow, a pasted list of speed tips, "make everything fast": ordered pass with checks and when not to apply each tip | `references/app-speed-pass.md` |
+| Routines: measurement, budget and CI gate, images, fonts, code splitting, caching, third parties, query pass, report template, search/autocomplete, streaming AI responses | `references/playbooks.md` |
 | LCP, INP or CLS thresholds, CrUX, RUM, Lighthouse variability | `references/core-web-vitals.md` |
 | JS size per route, bundle analysis, images, fonts, audio/video, third parties | `references/assets-js-images-fonts.md` |
 | Cache-Control, CDN, immutable hashes, signed URLs, service worker | `references/caching-cdn-sw.md` |
@@ -56,7 +57,7 @@ Open only what the task needs.
 4. **Divide the problem** with the splits in principle 4. For backends, get per-stage timings before touching code; for queries, run `EXPLAIN (ANALYZE, BUFFERS)`.
 5. **One hypothesis, one change, one new measurement** with the same profile and the same number of runs.
 6. **Lock the gain** with a failing budget: bundle test, weight ceiling, query with LIMIT, a p95 assertion in a load test.
-7. **Report** with the template in `references/playbooks.md` (section 9) and the fields in `references/measurement-protocol.md`, always before and after.
+7. **Report** with the template in `references/playbooks.md` section 9 and the fields in `references/measurement-protocol.md`, always before and after.
 
 ## Quick rules that catch most problems
 
@@ -83,7 +84,7 @@ Open only what the task needs.
 
 ## Measuring without ad-hoc tooling
 
-One measurement at a time on an idle machine; close headless browsers afterwards. Prefer scripted, repeatable measurement (seeded perf test, Lighthouse CI per-route budget, build report) over hand-launched browsers. If the screen could not be measured, say so and deliver only what came from code and database.
+One measurement at a time on an idle machine; close headless browsers after. Prefer scripted, repeatable measurement (seeded perf test, per-route Lighthouse CI budget, build report). If the screen could not be measured, say so and deliver only what came from code and database.
 
 ## Output format for a performance review
 

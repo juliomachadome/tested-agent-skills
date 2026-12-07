@@ -19,6 +19,14 @@
 - Evaluate a dependency before installing (bundle-size services such as Bundlephobia or bundlejs), then measure after. Use the framework's analyzer (for Next.js: the built-in analyzer in recent versions, or the webpack bundle analyzer plugin; confirm with current docs) to see the import chain of a heavy module.
 - Defer what is used after an action (dynamic import for modals, editors, charts); for packages with many exports (icon sets) use tree-shaking-friendly imports or the framework's package optimization option.
 
+### Dead and duplicate dependencies
+
+Apps built fast (by hand or with AI code generation) collect packages that were tried and abandoned, two libraries for the same job (two date libraries, two HTTP clients, two icon sets), and heavy packages imported for one helper.
+- **Find unused:** Knip reports unused dependencies, files and exports (`knip --dependencies` for dependency issues only; `knip --production` to check only shipped code; `--fix` can remove them, review the diff) **[C]** (`BIBLIOGRAPHY.md` 44). An unused package in `package.json` that is never imported does not reach the bundle, but it still slows installs and builds and widens the supply-chain surface; the bundle gain comes from removing what *is* imported.
+- **Find heavy and duplicated:** the bundle analyzer per route shows which imported modules weigh most and whether two versions of one package ship (`npm ls <pkg>` or the package manager's dedupe command).
+- **Replace before you remove blindly:** a one-function import of a large utility library can become a native API (`Intl.DateTimeFormat`, `structuredClone`, `Array.prototype.at`) or a small focused package; measure route JS before and after.
+- **Guard:** run Knip in CI so new dead dependencies fail the check; the route JS budget catches heavy additions.
+
 ## 2. Server components and client boundaries (general pattern)
 
 Rendering on the server by default sends no component JS to the browser. Add client code only on leaves that need state or events. Work that turns data into UI (syntax highlighting, markdown, charts without interaction) belongs on the server if it needs no browser API. Streaming with Suspense lets a static shell paint while per-user parts load. Exact APIs, cache directives and config flags are version-specific: read the vendor docs for the installed version.
