@@ -76,7 +76,7 @@ Three catalog entries use Claude Code conventions: [`redigir`](skills/redigir/SK
 
 Each skill is a folder:
 
-- `SKILL.md`: when it applies and the core rules, about 8 to 9 KB.
+- `SKILL.md`: when it applies and the core rules, written to be the best possible rather than the shortest, and kept under 500 lines as the [Claude Code skills docs](https://code.claude.com/docs/en/skills.md) recommend.
 - `references/`: depth, loaded on demand (diagnosis playbook, playbooks, variants).
 - `references/BIBLIOGRAPHY.md`: every source, marked as read, identity checked or unverified.
 

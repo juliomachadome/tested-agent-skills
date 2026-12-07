@@ -61,6 +61,8 @@ Prefer primary research, official standards/documentation, maintained specificat
 
 ### Improve a skill beyond the model baseline
 
+Write `SKILL.md` to be the best possible, not the shortest possible. Keep it under 500 lines, as the [Claude Code skills docs](https://code.claude.com/docs/en/skills.md) recommend. Put material that is only looked up in some cases in `references/`. A loaded skill stays in context, so cut repetition and filler, never content that changes a decision.
+
 The point of a skill is not to repeat generic advice. A strong contribution adds reusable structure a model is unlikely to apply reliably without context: decision boundaries, failure modes, domain-specific calculations, operational checklists, current constraints, source hierarchy, examples of near misses, or a testable output contract.
 
 State the **incrementality hypothesis** in the issue or PR: what concrete behavior should improve when the skill is used, compared with no skill or the prior version? If the proposal cannot name an observable difference, it likely belongs in ordinary model context rather than a new skill.
