@@ -39,7 +39,8 @@
         "ui-design",
         "ux-design",
         "data-engineering",
-        "web-motion"
+        "web-motion",
+        "perf-audit"
       ],
       "agents": [
         "code-reviewer",
