@@ -1,6 +1,6 @@
 # Evaluation methodology
 
-The [evaluation matrix by skill](skill-evaluation-matrix.md) proposes public test cases and quality criteria for the 35 catalog entries that existed when it was written; `perf-audit` (added later) is a command and is checked by real use.
+The [evaluation matrix by skill](skill-evaluation-matrix.md) proposes public test cases and quality criteria for the 35 catalog entries that existed when it was written; `perf-audit` (added later) is a command; its test case is proposed in the matrix and has not been run.
 
 ## What the historical results measure
 
